@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX `term_taxonomy_slug_idx` ON `term` (`taxonomy_id`,`slug`);

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // The credentials of the project are off limits for the agent: the secrets
+  // in `.dev.vars` and `.env` are read by the Worker, never by the assistant.
+  // The last matching rule wins, so the examples stay readable.
+  "permissions": [
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.dev.vars", "effect": "deny" },
+    { "action": "read", "resource": "*.dev.vars.*", "effect": "deny" },
+    { "action": "read", "resource": "*.dev.vars.example", "effect": "allow" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+    { "action": "read", "resource": "*.pem", "effect": "deny" },
+    { "action": "read", "resource": "*.key", "effect": "deny" },
+    { "action": "read", "resource": "*.p12", "effect": "deny" },
+    { "action": "read", "resource": "*.pfx", "effect": "deny" },
+    { "action": "read", "resource": "id_rsa*", "effect": "deny" },
+    { "action": "read", "resource": "secrets/*", "effect": "deny" },
+    { "action": "read", "resource": "credentials*", "effect": "deny" },
+
+    { "action": "edit", "resource": "*.dev.vars", "effect": "deny" },
+    { "action": "edit", "resource": "*.dev.vars.*", "effect": "deny" },
+    { "action": "edit", "resource": "*.dev.vars.example", "effect": "allow" },
+    { "action": "edit", "resource": "*.env", "effect": "deny" },
+    { "action": "edit", "resource": "*.env.*", "effect": "deny" },
+    { "action": "edit", "resource": "*.env.example", "effect": "allow" },
+    { "action": "edit", "resource": "*.pem", "effect": "deny" },
+    { "action": "edit", "resource": "*.key", "effect": "deny" },
+    { "action": "edit", "resource": "*.p12", "effect": "deny" },
+    { "action": "edit", "resource": "*.pfx", "effect": "deny" },
+    { "action": "edit", "resource": "id_rsa*", "effect": "deny" },
+    { "action": "edit", "resource": "secrets/*", "effect": "deny" },
+    { "action": "edit", "resource": "credentials*", "effect": "deny" },
+
+    // A shell command that mentions a credential file is refused — not only
+    // one that ends with it, because a command can read a file from the
+    // middle of a line. The scanner hands every part of a compound command to
+    // the rules on its own.
+    { "action": "shell", "resource": "*.dev.vars*", "effect": "deny" },
+    { "action": "shell", "resource": "*.env*", "effect": "deny" },
+    { "action": "shell", "resource": "*.pem", "effect": "deny" },
+    { "action": "shell", "resource": "*.key", "effect": "deny" },
+    { "action": "shell", "resource": "*.p12", "effect": "deny" },
+    { "action": "shell", "resource": "*.pfx", "effect": "deny" }
+  ]
+}

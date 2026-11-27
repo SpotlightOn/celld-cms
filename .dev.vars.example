@@ -1,0 +1,34 @@
+# Copy this file to .dev.vars for local development:
+#
+#   cp .dev.vars.example .dev.vars
+#
+# `.dev.vars` is gitignored, this file is not. Wrangler and celld read the
+# copy; a deployment gets the secrets from `wrangler secret put`.
+
+# The signing secret of Better Auth. Generate one with `pnpm auth:secret`.
+BETTER_AUTH_SECRET=replace-me-with-a-generated-secret
+
+# The public origin of the deployment. Optional; without it the origin of the
+# request is used.
+# BETTER_AUTH_URL=https://example.com
+
+# Addresses that get the admin role when they sign up. Comma-separated.
+# ADMIN_EMAILS=you@example.com
+
+# The mail server. Without it the mails go to the log of the dev server, which
+# is the way to develop the sign-up flow: the code of the confirmation stands
+# in the output. Port 465 is TLS from the start, every other port uses
+# STARTTLS.
+# SMTP_HOST=smtp.example.com
+# SMTP_PORT=587
+# SMTP_USER=you@example.com
+# SMTP_PASSWORD=replace-me
+# SMTP_FROM=Website <noreply@example.com>
+# The recipient of the contact mails.
+# SMTP_TO=you@example.com
+
+# Turnstile, the check of the contact form. The site key is public and stands
+# in the page, the secret stays in the Worker. The keys below are the test
+# keys of Cloudflare: the check always passes.
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA

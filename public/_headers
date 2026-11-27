@@ -1,0 +1,19 @@
+# Stylesheets carry stable names, so the browser revalidates on every use
+# instead of pinning a version that a deploy would invalidate late.
+/styles/*
+  Cache-Control: public, max-age=0, must-revalidate
+# The admin bundle keeps its name across builds, so it revalidates too.
+# The hashed chunks below need no rule.
+/assets/admin.js
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/admin.css
+  Cache-Control: public, max-age=0, must-revalidate
+# Scripts with stable names revalidate on every use.
+/scripts/carousel.js
+  Cache-Control: public, max-age=0, must-revalidate
+/scripts/contact-form.js
+  Cache-Control: public, max-age=0, must-revalidate
+/scripts/form.js
+  Cache-Control: public, max-age=0, must-revalidate
+/scripts/main-nav.js
+  Cache-Control: public, max-age=0, must-revalidate

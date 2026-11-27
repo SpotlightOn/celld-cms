@@ -1,0 +1,15 @@
+node_modules/
+dist/
+public/assets/
+.wrangler/
+.celld/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+*.tsbuildinfo
+
+# temp
+/test-results
+/WORKX

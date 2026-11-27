@@ -1,0 +1,41 @@
+/* The editor of the content. Its own sheet, because BlockNote brings its own
+   colors and its own stylesheet is loaded after this one. */
+
+.editor {
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+/* The inspector sits inside the editor frame; let the shell fill it. */
+.editor .editor-shell,
+.editor .editor-shell__main {
+  min-height: 320px;
+}
+
+/* The buttons of the editor take the accent of the app, as the buttons of a
+   form do. The sheet of BlockNote loads after this one, so the selectors
+   carry more specificity than its own. */
+.editor button {
+  font: inherit;
+  color: var(--bg);
+  background: var(--accent);
+  border: 0;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+.editor button:hover {
+  background: var(--accent-hover);
+}
+
+/* The hover of the app decides the surfaces of the editor; a hardcoded grey
+   would not follow the color scheme. The selectors need more specificity
+   than the ones of BlockNote: its stylesheet is loaded after this one. */
+body,
+.editor .bn-root {
+  --bn-colors-hovered-background: var(--hover);
+}
+body .bn-ak-input:hover {
+  background-color: var(--hover);
+}

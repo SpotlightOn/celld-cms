@@ -1,0 +1,104 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1794385710911,
+      "tag": "0000_cheerful_hairball",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1794426787722,
+      "tag": "0001_premium_marvel_boy",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1794665480561,
+      "tag": "0002_warm_changeling",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1794685200180,
+      "tag": "0003_noisy_butterfly",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1794688446994,
+      "tag": "0004_happy_karen_page",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1794688821193,
+      "tag": "0005_powerful_prowler",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1794689990635,
+      "tag": "0006_giant_maddog",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1794866435574,
+      "tag": "0007_atomic_rate_limit",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1794866435575,
+      "tag": "0008_page_author_editor",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1794866435576,
+      "tag": "0009_page_thumbnail",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1794866435577,
+      "tag": "0010_content_types_entries",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1794866435578,
+      "tag": "0011_entry_hierarchy",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1794866435579,
+      "tag": "0012_entry_seo_media_meta",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1794866435580,
+      "tag": "0013_entry_revisions",
+      "breakpoints": true
+    }
+  ]
+}

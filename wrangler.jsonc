@@ -1,0 +1,47 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "celld-cms",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-08",
+	"assets": {
+		"directory": "./public"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "celld-cms-db",
+			"database_id": "3244e057-dd69-42ce-a74a-5dc470120cdd",
+			"migrations_dir": "drizzle"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA_R2",
+			// Placeholder: enable R2 in the Cloudflare dashboard, create a bucket, then set its name here.
+			"bucket_name": "celld-cms-media"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "SETTINGS",
+			"id": "ba6e8274b189409baca1e9d24af36a44"
+		}
+	],
+	"vars": {
+		"IMAGE_TRANSFORMATIONS": "0"
+	},
+	"rules": [
+		// The stylesheets of a page live next to it and are served by the Worker.
+		// The rule takes over the text modules of the defaults, so it has to name
+		// them all; celld accepts no `fallthrough` next to them.
+		{
+			"type": "Text",
+			"globs": [
+				"**/*.css",
+				"**/*.txt",
+				"**/*.html",
+				"**/*.sql"
+			]
+		}
+	]
+}

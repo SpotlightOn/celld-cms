@@ -1,0 +1,54 @@
+<!doctype html>
+<!--
+  The page of the editor test.
+
+  It holds the same parts as the form of the CMS: the textarea with the
+  markdown and the container the editor mounts into. The test serves it and
+  the assets of the project from the disk.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <title>Editor</title>
+    <link rel="stylesheet" href="/styles/base.css" />
+    <link rel="stylesheet" href="/styles/site-header.css" />
+    <link rel="stylesheet" href="/styles/site-nav.css" />
+    <link rel="stylesheet" href="/styles/site-footer.css" />
+    <link rel="stylesheet" href="/styles/user-menu.css" />
+    <link rel="stylesheet" href="/styles/card.css" />
+    <link rel="stylesheet" href="/styles/prose.css" />
+    <link rel="stylesheet" href="/styles/form.css" />
+    <link rel="stylesheet" href="/styles/editor.css" />
+    <link rel="stylesheet" href="/assets/editor.css" />
+    <script src="/assets/editor.js" type="module"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__brand" href="/">celld-hono</a>
+      </div>
+    </header>
+    <main>
+      <h1>New page</h1>
+      <div class="card prose">
+        <form class="form" method="post" action="/admin/pages/new">
+          <label class="form__label" for="title">Title</label>
+          <input class="form__input" id="title" name="title" type="text" value="" />
+          <label class="form__label" for="slug">Slug</label>
+          <input class="form__input" id="slug" name="slug" type="text" value="" />
+          <label class="form__label" for="published">Published</label>
+          <input class="form__check" id="published" name="published" type="checkbox" />
+          <label class="form__label" for="content">Content</label>
+          <textarea class="form__textarea" id="content" name="content" rows="16" data-blocknote>Hello world</textarea>
+          <div class="editor" data-blocknote-mount></div>
+          <button class="form__button" type="submit">Save</button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

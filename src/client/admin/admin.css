@@ -1,0 +1,14 @@
+:root { --admin-footer-height: 32px; }
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+
+/* AppBar themed via react-admin theme in App.tsx */
+
+.dashboard-grid {
+  grid-auto-flow: dense;
+}
+
+.dashboard-widget {
+  resize: both;
+  overflow: auto;
+}

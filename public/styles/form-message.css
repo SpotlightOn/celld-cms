@@ -1,0 +1,18 @@
+/* The feedback next to a form: an error or a notice. */
+.form-message {
+  margin: 0 0 0.75rem;
+}
+.form-message[hidden] {
+  display: none;
+}
+.form-message--error {
+  color: #b3261e;
+}
+.form-message--notice {
+  color: var(--muted);
+}
+@media (prefers-color-scheme: dark) {
+  .form-message--error {
+    color: #ffb4ab;
+  }
+}

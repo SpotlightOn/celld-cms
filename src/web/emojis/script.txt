@@ -1,0 +1,12 @@
+// The script of the emoji page: it copies an emoji into the clipboard.
+//
+// The file ends in .txt because the module rules pick the loader by the
+// extension: a rule for `*.js` would turn every module of the bundle into
+// text, and celld accepts no other form of a glob.
+document.addEventListener("click", (event) => {
+  const target = event.target.closest("[data-copy]");
+  if (!target) {
+    return;
+  }
+  navigator.clipboard.writeText(target.getAttribute("data-copy"));
+});

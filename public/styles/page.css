@@ -1,0 +1,45 @@
+/* The public content page. Block styles live in puck-blocks.css. */
+.page {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.page > h1 {
+  margin-bottom: 0.25rem;
+}
+
+.page > div {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  min-width: 0;
+}
+
+.page__edit {
+  margin-top: 2rem;
+}
+
+.page__edit-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.page__edit-link:hover {
+  background: var(--line);
+  color: var(--fg);
+}
+
+.page__notice {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.95rem;
+}

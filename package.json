@@ -1,0 +1,51 @@
+{
+  "name": "celld-hono",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm build:client && wrangler dev",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "deploy": "pnpm build:client && wrangler deploy",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/client && tsc --noEmit -p e2e",
+    "test": "vitest run",
+    "test:e2e": "pnpm build:client && playwright test",
+    "test:watch": "vitest",
+    "celld:dev": "celld dev .",
+    "celld:deploy": "pnpm build:client && celld deploy .",
+    "auth:schema": "auth generate --config ./auth.config.ts --output ./src/db/schema.ts --adapter drizzle --dialect sqlite --yes",
+    "auth:secret": "auth secret",
+    "db:generate": "drizzle-kit generate && node scripts/build-migrations.ts",
+    "db:migrate": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "build:client": "node scripts/build-client.ts"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@puckeditor/core": "^0.24.0",
+    "better-auth": "^1.7.25",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.18",
+    "ra-data-simple-rest": "^5.15.7",
+    "react": "^19.3.1",
+    "react-admin": "^5.8.0",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.92.0",
+    "react-router-dom": "7.18.5"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.8.2",
+    "@playwright/test": "1.65.1",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "auth": "^1.7.25",
+    "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0",
+    "wrangler": "^4.162.0"
+  }
+}
