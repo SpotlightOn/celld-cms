@@ -43,11 +43,8 @@ jobs:
           cache: true
           require-lockfile: true
 
-      # Vercel stays the default target; this build is for Cloudflare.
-      - name: Build
-        run: pnpm build
-        env:
-          NITRO_PRESET: cloudflare_module
+      - name: Build client
+        run: pnpm build:client
 
       # Deliberately not cloudflare/wrangler-action: it installs wrangler with
       # this project's package manager, and pnpm refuses the install scripts of
@@ -55,7 +52,7 @@ jobs:
       # block them, so npx gets us a working wrangler without loosening pnpm's
       # supply-chain policy.
       - name: Deploy
-        run: npx --yes wrangler@4 deploy --config .output/server/wrangler.json
+        run: npx --yes wrangler@4 deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
